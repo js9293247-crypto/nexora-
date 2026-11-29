@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b">
+<title>NEXORA — Imagine. Create. Achieve.</title>
+<style>
+:root{--bg:#090d1b;--panel:#11182b;--panel2:#151f37;--text:#f4f7ff;--muted:#a8b3cc;--blue:#6c8cff;--cyan:#55d6e8;--purple:#a77bff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#20204a 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(9,13,27,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.45rem;font-weight:850;letter-spacing:1.5px}.brand span{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:white}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:86px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:42px}.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid rgba(108,140,255,.35);background:rgba(108,140,255,.1);border-radius:99px;color:#cbd6ff;font-size:.82rem}
+h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.02;letter-spacing:-2px;margin:22px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#8c9dff,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;line-height:1.7;color:var(--muted);max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;border:0;border-radius:12px;padding:13px 19px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,#557cff,#9569ed);color:white;box-shadow:0 10px 30px rgba(108,140,255,.2)}.btn.secondary{background:transparent;border:1px solid var(--line);box-shadow:none}
+.visual{min-height:340px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(108,140,255,.17),rgba(167,123,255,.08));display:grid;place-items:center;position:relative;overflow:hidden}.orb{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9faff,#668cff 42%,#7651cf 70%,#211b4c);box-shadow:0 0 80px rgba(108,140,255,.45);display:grid;place-items:center;font-size:4rem;font-weight:900;color:#fff}.float{position:absolute;padding:11px 15px;border:1px solid var(--line);background:rgba(13,20,40,.85);border-radius:13px;color:#dce5ff;font-size:.86rem}.f1{top:13%;left:8%}.f2{right:7%;top:27%}.f3{bottom:13%;left:17%}
+section{padding:54px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:2rem;margin:0 0 10px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:23px;min-height:180px}.icon{font-size:1.7rem}.card h3{margin:14px 0 8px}.card p{color:var(--muted);line-height:1.55;margin:0}.tag{display:inline-block;margin-top:15px;font-size:.75rem;color:#c8d3ff;background:rgba(108,140,255,.13);padding:6px 9px;border-radius:20px}
+.demo{max-width:760px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}.demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.demo-top small{color:var(--muted)}.chatbox{height:230px;overflow:auto;background:#0b1122;border:1px solid var(--line);border-radius:14px;padding:15px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;margin:8px 0;line-height:1.5;font-size:.93rem}.bot{background:#192442;color:#e7edff}.user{background:#4f68ca;margin-left:auto}.inputrow{display:flex;gap:9px;margin-top:12px}.inputrow input{min-width:0;flex:1;background:#0b1122;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;font-size:1rem}.inputrow button{border:0;border-radius:11px;padding:0 17px;background:#6c8cff;color:white;font-weight:750}
+.note{font-size:.8rem;color:var(--muted);line-height:1.5;margin:12px 2px 0}.cta{background:linear-gradient(110deg,rgba(85,214,232,.12),rgba(167,123,255,.14));border:1px solid var(--line);border-radius:22px;text-align:center;padding:36px 20px}.cta p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#0d1427;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:58px 0 35px;gap:28px}.visual{min-height:260px}.orb{width:160px;height:160px}.grid{grid-template-columns:1fr}.section-head h2{font-size:1.7rem}section{padding:38px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#home">NE<span>X</span>ORA</a>
+<div class="navlinks" id="links"><a href="#tools">Explore</a><a href="#assistant">AI Demo</a><a href="#vision">Our Vision</a></div>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">Menu</button>
+</nav></div></header>
+<main>
+<div class="wrap hero" id="home">
+<div>
+<div class="badge">✦ A new digital world begins here</div>
+<h1>Imagine.<br><span class="gradient">Create. Achieve.</span></h1>
+<p class="lead">A place for ideas, learning and useful digital tools. NEXORA is an early-stage concept built to help people explore what they can create.</p>
+<div class="actions"><a class="btn" href="#tools">Explore NEXORA</a><a class="btn secondary" href="#assistant">Try the demo</a></div>
+</div>
+<div class="visual"><div class="orb">N</div><div class="float f1">✦ AI ideas</div><div class="float f2">⌘ Create</div><div class="float f3">◎ Learn & grow</div></div>
+</div>
+<section id="tools"><div class="wrap">
+<div class="section-head"><h2>One place. Many possibilities.</h2><p>Our planned spaces, built one useful feature at a time.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">✧</div><h3>NEXORA AI</h3><p>Explore ideas, ask questions and get help organising your next project.</p><span class="tag">Concept in development</span></div>
+<div class="card"><div class="icon">◈</div><h3>NEXORA Create</h3><p>Tools and guidance to help turn a simple idea into a website or project.</p><span class="tag">Coming later</span></div>
+<div class="card"><div class="icon">▤</div><h3>NEXORA Business</h3><p>Practical resources for planning, presenting and improving a small business.</p><span class="tag">Coming later</span></div>
+<div class="card"><div class="icon">✎</div><h3>NEXORA Learn</h3><p>Simple learning experiences, revision activities and interactive practice.</p><span class="tag">Coming later</span></div>
+<div class="card"><div class="icon">🎮</div><h3>NEXORA Games</h3><p>A future home for original puzzles, brain games and friendly challenges.</p><span class="tag">Coming later</span></div>
+<div class="card"><div class="icon">⇄</div><h3>NEXORA Market</h3><p>A future place to discover useful products and connect buyers with sellers.</p><span class="tag">Coming later</span></div>
+</div></div></section>
+<section id="assistant"><div class="wrap">
+<div class="section-head"><h2>Try the NEXORA assistant demo</h2><p>A small preview of how an assistant could feel.</p></div>
+<div class="demo"><div class="demo-top"><strong>✧ NEXORA AI</strong><small>Interactive sample · not connected to live AI</small></div>
+<div class="chatbox" id="chat"><div class="bubble bot">Hello! I'm the NEXORA demo assistant. Ask me for a simple business idea, a study tip or a website idea.</div></div>
+<div class="inputrow"><input id="question" placeholder="Type a question..." maxlength="300"><button onclick="sendMsg()">Send</button></div>
+<p class="note">This is a front-end demonstration with sample responses. It does not send your messages to an AI service, and it does not collect account details.</p>
+</div></div></section>
+<section id="vision"><div class="wrap"><div class="cta"><h2>Big ideas start small.</h2><p>Our first goal is simple: make one useful feature, test it with real people, and improve it.</p><a class="btn" href="#home">Back to top ↑</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 NEXORA · Imagine. Create. Achieve.</span><span>An independent early-stage concept.</span></div></footer>
+<script>
+function sendMsg(){
+ const input=document.getElementById('question'), chat=document.getElementById('chat'), q=input.value.trim();
+ if(!q)return;
+ const u=document.createElement('div');u.className='bubble user';u.textContent=q;chat.appendChild(u);
+ const lower=q.toLowerCase();let answer;
+ if(lower.includes('business')||lower.includes('earn')||lower.includes('money')) answer='Start by finding one small problem people already have. Speak with a few potential users, offer a simple service or prototype, and check whether anyone is willing to pay before building more.';
+ else if(lower.includes('study')||lower.includes('learn')||lower.includes('school')) answer='Try a 25-minute study session: choose one small topic, read it, close your notes and explain it in your own words, then practise a few questions.';
+ else if(lower.includes('website')||lower.includes('create')||lower.includes('app')) answer='Start with one clear purpose, one main user and one useful feature. Sketch the screen on paper, build a simple prototype, and ask a few people to try it.';
+ else answer='Interesting question! For this demo, try asking about a business idea, a study tip or how to start creating a website. A live AI connection has not been added yet.';
+ const b=document.createElement('div');b.className='bubble bot';b.textContent=answer;chat.appendChild(b);input.value='';chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+</script>
+</body></html>
